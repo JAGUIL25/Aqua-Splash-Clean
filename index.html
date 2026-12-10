@@ -20,6 +20,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Que el menú fijo no tape el título al saltar a una sección */
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    @media (max-width: 600px) { html { scroll-padding-top: 150px; } }
+
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--texto);
@@ -228,6 +232,159 @@
 
     .contacto .item a { text-decoration: none; font-weight: 600; color: var(--azul); }
 
+    /* ---------- Formulario ---------- */
+    .formulario {
+      max-width: 780px;
+      margin: 50px auto 0;
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 34px 30px;
+      border-top: 5px solid var(--azul);
+    }
+
+    .formulario h3 {
+      color: var(--azul-oscuro);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .formulario .intro {
+      text-align: center;
+      color: var(--gris);
+      margin-bottom: 18px;
+    }
+
+    .aviso-demo {
+      background: #fff8e1;
+      border: 1px solid #ffe08a;
+      color: #7a5b00;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .grupo-campos {
+      border: none;
+      margin-bottom: 18px;
+      min-width: 0; /* evita que el fieldset se desborde en pantallas pequeñas */
+    }
+
+    .grupo-campos legend {
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .campo { display: flex; flex-direction: column; margin-bottom: 14px; }
+
+    .campo label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+
+    .obligatorio { color: #c62828; }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      font: inherit;
+      padding: 10px 12px;
+      border: 1.5px solid #c9dbe6;
+      border-radius: 10px;
+      background: #fbfdff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .campo textarea { resize: vertical; min-height: 100px; }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: var(--azul);
+      box-shadow: 0 0 0 3px rgba(30, 136, 200, 0.18);
+    }
+
+    .campo.con-error input,
+    .campo.con-error select,
+    .campo.con-error textarea { border-color: #c62828; }
+
+    .ayuda { font-size: 0.8rem; color: var(--gris); margin-top: 4px; }
+
+    .error {
+      font-size: 0.82rem;
+      color: #c62828;
+      margin-top: 4px;
+      min-height: 1em;
+    }
+
+    .contador { font-size: 0.8rem; color: var(--gris); text-align: right; margin-top: 4px; }
+
+    .autorizacion {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--gris);
+    }
+
+    .autorizacion input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; }
+
+    .acciones {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-enviar,
+    .btn-limpiar {
+      font: inherit;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 12px 30px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-enviar { background: var(--azul); color: var(--blanco); border: none; }
+    .btn-enviar:hover, .btn-enviar:focus { background: var(--azul-oscuro); transform: translateY(-2px); }
+    .btn-limpiar { background: var(--blanco); color: var(--azul); border: 2px solid var(--azul); }
+    .btn-limpiar:hover, .btn-limpiar:focus { background: var(--agua-claro); }
+
+    .confirmacion {
+      display: none;
+      margin-top: 22px;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: #1b5e20;
+    }
+
+    .confirmacion.visible { display: block; }
+    .confirmacion h4 { margin-bottom: 8px; }
+    .confirmacion dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 4px 14px;
+      font-size: 0.93rem;
+    }
+    .confirmacion dt { font-weight: 700; }
+    .confirmacion dd { word-break: break-word; }
+
     /* ---------- Pie ---------- */
     footer {
       background: var(--azul-oscuro);
@@ -241,6 +398,7 @@
       .nav { justify-content: center; }
       nav ul { justify-content: center; gap: 14px; }
       section { padding: 55px 16px; }
+      .formulario { padding: 26px 18px; }
     }
   </style>
 </head>
@@ -261,6 +419,7 @@
           <li><a href="#valores">Valores</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#form-contacto">Agendar</a></li>
         </ul>
       </nav>
     </div>
@@ -424,6 +583,118 @@
             <p>Lun a Sáb: 7:00 a. m. – 7:00 p. m.<br>Dom y festivos: 8:00 a. m. – 2:00 p. m.</p>
           </div>
         </div>
+
+        <!-- Formulario de contacto y agenda -->
+        <form class="formulario" id="form-contacto" novalidate aria-labelledby="titulo-form">
+          <h3 id="titulo-form">Agenda tu lavado</h3>
+          <p class="intro">Déjanos tus datos y los de tu vehículo, y elige cuándo quieres venir.</p>
+
+          <p class="aviso-demo" role="note">
+            <strong>Formulario de demostración:</strong> los datos se revisan en tu navegador, pero no se envían ni se guardan en ningún lugar.
+          </p>
+
+          <fieldset class="grupo-campos">
+            <legend>1. Tus datos</legend>
+            <div class="campo">
+              <label for="nombre">Nombre completo <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="error-nombre">
+              <span class="error" id="error-nombre" aria-live="polite"></span>
+            </div>
+            <div class="fila">
+              <div class="campo">
+                <label for="telefono">Teléfono / WhatsApp <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="300 123 4567" maxlength="20" required aria-describedby="ayuda-telefono error-telefono">
+                <span class="ayuda" id="ayuda-telefono">Celular de 10 dígitos o fijo de 7 a 10.</span>
+                <span class="error" id="error-telefono" aria-live="polite"></span>
+              </div>
+              <div class="campo">
+                <label for="correo">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@correo.com" maxlength="100" required aria-describedby="error-correo">
+                <span class="error" id="error-correo" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-campos">
+            <legend>2. Tu vehículo y el servicio</legend>
+            <div class="fila">
+              <div class="campo">
+                <label for="tipo">Tipo de vehículo <span class="obligatorio" aria-hidden="true">*</span></label>
+                <select id="tipo" name="tipo" required aria-describedby="error-tipo">
+                  <option value="">Selecciona…</option>
+                  <option value="Carro">Carro</option>
+                  <option value="Camioneta">Camioneta</option>
+                  <option value="Moto">Moto</option>
+                </select>
+                <span class="error" id="error-tipo" aria-live="polite"></span>
+              </div>
+              <div class="campo">
+                <label for="placa">Placa <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="placa" name="placa" maxlength="7" placeholder="ABC123" autocapitalize="characters" required aria-describedby="ayuda-placa error-placa">
+                <span class="ayuda" id="ayuda-placa">Carro o camioneta: ABC123 · Moto: ABC12D</span>
+                <span class="error" id="error-placa" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="servicio">Servicio de interés <span class="obligatorio" aria-hidden="true">*</span></label>
+              <select id="servicio" name="servicio" required aria-describedby="error-servicio">
+                <option value="">Selecciona…</option>
+                <option value="Lavado exterior">Lavado exterior — desde $25.000</option>
+                <option value="Lavado completo">Lavado completo — desde $40.000</option>
+                <option value="Encerado y brillo">Encerado y brillo — desde $60.000</option>
+                <option value="Limpieza de tapicería">Limpieza de tapicería — desde $90.000</option>
+                <option value="Lavado de motor">Lavado de motor — desde $35.000</option>
+                <option value="Lavado de motos">Lavado de motos — desde $18.000</option>
+              </select>
+              <span class="error" id="error-servicio" aria-live="polite"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-campos">
+            <legend>3. Fecha y hora</legend>
+            <div class="fila">
+              <div class="campo">
+                <label for="fecha">Fecha <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="date" id="fecha" name="fecha" required aria-describedby="error-fecha">
+                <span class="error" id="error-fecha" aria-live="polite"></span>
+              </div>
+              <div class="campo">
+                <label for="hora">Hora <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="time" id="hora" name="hora" step="1800" required aria-describedby="ayuda-hora error-hora">
+                <span class="ayuda" id="ayuda-hora">Lun a Sáb: 7:00 a. m. a 6:30 p. m. · Dom: 8:00 a. m. a 1:30 p. m.</span>
+                <span class="error" id="error-hora" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-campos">
+            <legend>4. Comentarios</legend>
+            <div class="campo">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" maxlength="500" placeholder="Ej.: el carro tiene manchas en la silla trasera" aria-describedby="contador-mensaje"></textarea>
+              <span class="contador" id="contador-mensaje">0 / 500</span>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label class="autorizacion" for="autorizo">
+              <input type="checkbox" id="autorizo" name="autorizo" required aria-describedby="error-autorizo">
+              <span>Autorizo a Aqua-Splash-Clean a usar mis datos solo para contactarme y gestionar mi cita. <span class="obligatorio" aria-hidden="true">*</span></span>
+            </label>
+            <span class="error" id="error-autorizo" aria-live="polite"></span>
+          </div>
+
+          <div class="acciones">
+            <button type="submit" class="btn-enviar">Enviar solicitud</button>
+            <button type="reset" class="btn-limpiar">Limpiar</button>
+          </div>
+
+          <div class="confirmacion" id="confirmacion" role="status" tabindex="-1">
+            <h4>✅ ¡Solicitud registrada! (demostración)</h4>
+            <p>Así quedarían los datos que recibiría el lavadero:</p>
+            <dl id="resumen"></dl>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -434,6 +705,188 @@
 
   <script>
     document.getElementById("anio").textContent = new Date().getFullYear();
+
+    // ---------- Formulario de contacto (demostración) ----------
+    (function () {
+      const form = document.getElementById("form-contacto");
+      const confirmacion = document.getElementById("confirmacion");
+      const resumen = document.getElementById("resumen");
+      const mensaje = document.getElementById("mensaje");
+      const contador = document.getElementById("contador-mensaje");
+      const fecha = document.getElementById("fecha");
+      const placa = document.getElementById("placa");
+
+      // Fecha local de hoy en formato AAAA-MM-DD (sin desfase por zona horaria)
+      function hoyISO() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, "0");
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+
+      function sumarDias(iso, dias) {
+        const [a, m, d] = iso.split("-").map(Number);
+        const f = new Date(a, m - 1, d + dias);
+        const p = (n) => String(n).padStart(2, "0");
+        return f.getFullYear() + "-" + p(f.getMonth() + 1) + "-" + p(f.getDate());
+      }
+
+      fecha.min = hoyISO();
+      fecha.max = sumarDias(hoyISO(), 60);
+
+      placa.addEventListener("input", () => {
+        placa.value = placa.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      });
+
+      mensaje.addEventListener("input", () => {
+        contador.textContent = mensaje.value.length + " / 500";
+      });
+
+      function minutos(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      // Cada regla devuelve el texto del error, o "" si el campo está bien
+      const reglas = {
+        nombre: (v) => {
+          v = v.trim();
+          if (!v) return "Escribe tu nombre.";
+          if (v.length < 3) return "El nombre es muy corto.";
+          if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/.test(v)) return "Usa solo letras y espacios.";
+          return "";
+        },
+        telefono: (v) => {
+          const d = v.replace(/\D/g, "").replace(/^57(?=\d{10}$)/, "");
+          if (!d) return "Escribe un teléfono.";
+          if (d.length < 7 || d.length > 10) return "Debe tener entre 7 y 10 dígitos.";
+          if (d.length === 10 && !/^3/.test(d) && !/^60/.test(d)) return "Revisa el número: un celular empieza por 3.";
+          return "";
+        },
+        correo: (v) => {
+          v = v.trim();
+          if (!v) return "Escribe tu correo.";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "El correo no es válido.";
+          return "";
+        },
+        tipo: (v) => (v ? "" : "Elige el tipo de vehículo."),
+        placa: (v) => {
+          const tipo = form.tipo.value;
+          if (!v) return "Escribe la placa.";
+          if (tipo === "Moto") return /^[A-Z]{3}\d{2}[A-Z]?$/.test(v) ? "" : "Placa de moto: ABC12D.";
+          return /^[A-Z]{3}\d{3}$/.test(v) ? "" : "Placa de carro: ABC123.";
+        },
+        servicio: (v) => {
+          if (!v) return "Elige un servicio.";
+          const tipo = form.tipo.value;
+          if (v === "Lavado de motos" && tipo && tipo !== "Moto") return "Este servicio es solo para motos.";
+          if (tipo === "Moto" && (v === "Limpieza de tapicería")) return "Este servicio no aplica para motos.";
+          return "";
+        },
+        fecha: (v) => {
+          if (!v) return "Elige una fecha.";
+          if (v < fecha.min) return "La fecha no puede ser anterior a hoy.";
+          if (v > fecha.max) return "Solo agendamos hasta 60 días adelante.";
+          return "";
+        },
+        hora: (v) => {
+          if (!v) return "Elige una hora.";
+          const f = form.fecha.value;
+          if (!f) return "";
+          const [a, m, d] = f.split("-").map(Number);
+          const domingo = new Date(a, m - 1, d).getDay() === 0;
+          const ini = domingo ? 8 * 60 : 7 * 60;
+          const fin = domingo ? 13 * 60 + 30 : 18 * 60 + 30; // último turno antes del cierre
+          const t = minutos(v);
+          if (t < ini || t > fin) {
+            return domingo ? "Domingo: entre 8:00 a. m. y 1:30 p. m." : "Lun a Sáb: entre 7:00 a. m. y 6:30 p. m.";
+          }
+          if (f === hoyISO()) {
+            const ahora = new Date();
+            if (t <= ahora.getHours() * 60 + ahora.getMinutes()) return "Esa hora ya pasó.";
+          }
+          return "";
+        },
+        autorizo: (_, el) => (el.checked ? "" : "Debes aceptar para continuar.")
+      };
+
+      function validarCampo(nombre) {
+        const el = form.elements[nombre];
+        const msg = reglas[nombre](el.value, el);
+        const contenedor = el.closest(".campo");
+        document.getElementById("error-" + nombre).textContent = msg;
+        contenedor.classList.toggle("con-error", !!msg);
+        el.setAttribute("aria-invalid", msg ? "true" : "false");
+        return !msg;
+      }
+
+      // Validar al salir de cada campo; revalidar los que dependen de otro
+      Object.keys(reglas).forEach((n) => {
+        const el = form.elements[n];
+        el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "blur", () => validarCampo(n));
+      });
+      form.tipo.addEventListener("change", () => {
+        if (form.placa.value) validarCampo("placa");
+        if (form.servicio.value) validarCampo("servicio");
+      });
+      form.fecha.addEventListener("change", () => { if (form.hora.value) validarCampo("hora"); });
+
+      function formatoFecha(iso) {
+        const [a, m, d] = iso.split("-").map(Number);
+        return new Date(a, m - 1, d).toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      }
+
+      function formatoHora(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        const sufijo = h < 12 ? "a. m." : "p. m.";
+        return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + " " + sufijo;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombres = Object.keys(reglas);
+        const resultados = nombres.map(validarCampo);
+        const primerError = nombres.find((n, i) => !resultados[i]);
+        if (primerError) {
+          confirmacion.classList.remove("visible");
+          form.elements[primerError].focus();
+          return;
+        }
+
+        const datos = [
+          ["Nombre", form.nombre.value.trim()],
+          ["Teléfono", form.telefono.value.trim()],
+          ["Correo", form.correo.value.trim()],
+          ["Vehículo", form.tipo.value + " · " + form.placa.value],
+          ["Servicio", form.servicio.value],
+          ["Fecha", formatoFecha(form.fecha.value)],
+          ["Hora", formatoHora(form.hora.value)],
+          ["Mensaje", form.mensaje.value.trim() || "—"]
+        ];
+
+        // Se construye con textContent para que nada de lo escrito se interprete como HTML
+        resumen.replaceChildren();
+        datos.forEach(([k, v]) => {
+          const dt = document.createElement("dt");
+          const dd = document.createElement("dd");
+          dt.textContent = k;
+          dd.textContent = v;
+          resumen.append(dt, dd);
+        });
+
+        confirmacion.classList.add("visible");
+        confirmacion.focus();
+      });
+
+      form.addEventListener("reset", () => {
+        setTimeout(() => {
+          confirmacion.classList.remove("visible");
+          contador.textContent = "0 / 500";
+          form.querySelectorAll(".con-error").forEach((c) => c.classList.remove("con-error"));
+          form.querySelectorAll(".error").forEach((s) => (s.textContent = ""));
+          form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+        });
+      });
+    })();
   </script>
 </body>
 </html>
