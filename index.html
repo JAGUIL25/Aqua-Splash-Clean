@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aqua-Splash-Clean: misión, visión, valores y servicios de lavado de automóviles.">
+  <title>Aqua-Splash-Clean | Lavado de Automóviles</title>
+  <style>
+    :root {
+      --azul-oscuro: #0b4f7c;
+      --azul: #1e88c8;
+      --agua: #4fc3f7;
+      --agua-claro: #e6f6fd;
+      --blanco: #ffffff;
+      --texto: #1f2d3a;
+      --gris: #5b6b78;
+      --radio: 14px;
+      --sombra: 0 6px 20px rgba(11, 79, 124, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    /* ---------- Encabezado ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--blanco);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--azul-oscuro);
+      text-decoration: none;
+    }
+
+    .logo svg { width: 34px; height: 34px; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--gris);
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a:focus { color: var(--azul); }
+
+    /* ---------- Portada ---------- */
+    .hero {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul) 55%, var(--agua) 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 90px 20px 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blanco);
+      color: var(--azul-oscuro);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover, .btn:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .ola {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+    }
+
+    /* ---------- Secciones ---------- */
+    section { padding: 70px 20px; }
+
+    .contenedor { max-width: 1100px; margin: 0 auto; }
+
+    .titulo {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: var(--gris);
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .alterna { background: var(--agua-claro); }
+
+    /* Misión y visión */
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .tarjeta {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 32px 28px;
+      box-shadow: var(--sombra);
+      border-top: 5px solid var(--azul);
+    }
+
+    .tarjeta .icono {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta h3 {
+      color: var(--azul-oscuro);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta p { color: var(--gris); }
+
+    /* Valores y servicios */
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .item {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s;
+    }
+
+    .item:hover { transform: translateY(-4px); }
+
+    .item .icono {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--agua-claro);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+    }
+
+    .alterna .item .icono { background: #d2eefb; }
+
+    .item h4 {
+      color: var(--azul-oscuro);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .item p { color: var(--gris); font-size: 0.95rem; }
+
+    .precio {
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--azul);
+    }
+
+    /* Contacto */
+    .contacto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      text-align: center;
+    }
+
+    .contacto .item a { text-decoration: none; font-weight: 600; color: var(--azul); }
+
+    /* ---------- Pie ---------- */
+    footer {
+      background: var(--azul-oscuro);
+      color: #cfe8f6;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav { justify-content: center; }
+      nav ul { justify-content: center; gap: 14px; }
+      section { padding: 55px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="#inicio" class="logo" aria-label="Aqua-Splash-Clean, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4C32 4 12 28 12 40a20 20 0 0 0 40 0C52 28 32 4 32 4z" fill="#1e88c8"/>
+          <path d="M24 42a8 8 0 0 0 8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        Aqua-Splash-Clean
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#mision-vision">Misión y Visión</a></li>
+          <li><a href="#valores">Valores</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero" id="inicio">
+      <h1>Aqua-Splash-Clean</h1>
+      <p>Tu vehículo merece brillar. Lavado profesional, cuidado responsable con el agua y atención que se nota.</p>
+      <a href="#servicios" class="btn">Ver servicios</a>
+      <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z" fill="#ffffff"/>
+      </svg>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section id="mision-vision">
+      <div class="contenedor">
+        <h2 class="titulo">Quiénes somos</h2>
+        <p class="subtitulo">Nuestro propósito y hacia dónde vamos.</p>
+
+        <div class="dos-columnas">
+          <article class="tarjeta">
+            <div class="icono" aria-hidden="true">🎯</div>
+            <h3>Misión</h3>
+            <p>
+              Brindar servicios de lavado y cuidado de automóviles con altos estándares de calidad,
+              rapidez y atención personalizada, usando productos biodegradables y procesos que
+              optimizan el consumo de agua, para que cada cliente se vaya satisfecho y con su
+              vehículo como nuevo.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="icono" aria-hidden="true">🔭</div>
+            <h3>Visión</h3>
+            <p>
+              Para el año 2030, ser el lavadero de automóviles líder y más recomendado de la región,
+              reconocido por nuestra excelencia en el servicio, la innovación en técnicas de limpieza
+              y nuestro compromiso con el medio ambiente y con el desarrollo de nuestro equipo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section id="valores" class="alterna">
+      <div class="contenedor">
+        <h2 class="titulo">Nuestros valores</h2>
+        <p class="subtitulo">Los principios que guían cada lavado que hacemos.</p>
+
+        <div class="rejilla">
+          <div class="item">
+            <div class="icono" aria-hidden="true">⭐</div>
+            <h4>Calidad</h4>
+            <p>Cuidamos cada detalle para entregar un resultado impecable.</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🤝</div>
+            <h4>Honestidad</h4>
+            <p>Precios claros y transparencia en todo lo que hacemos.</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🌱</div>
+            <h4>Responsabilidad ambiental</h4>
+            <p>Ahorramos agua y usamos productos amigables con el planeta.</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">⏱️</div>
+            <h4>Puntualidad</h4>
+            <p>Respetamos tu tiempo y cumplimos los tiempos acordados.</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">😊</div>
+            <h4>Servicio al cliente</h4>
+            <p>Atención amable y cercana; tu satisfacción es nuestra meta.</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">👥</div>
+            <h4>Trabajo en equipo</h4>
+            <p>Colaboramos y crecemos juntos para servirte mejor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+      <div class="contenedor">
+        <h2 class="titulo">Servicios</h2>
+        <p class="subtitulo">Elige el cuidado que tu vehículo necesita. <small>(Precios de referencia)</small></p>
+
+        <div class="rejilla">
+          <div class="item">
+            <div class="icono" aria-hidden="true">🚿</div>
+            <h4>Lavado exterior</h4>
+            <p>Carrocería, rines y llantas con champú pH neutro.</p>
+            <span class="precio">Desde $25.000</span>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🧽</div>
+            <h4>Lavado completo</h4>
+            <p>Exterior + aspirado, tablero y vidrios por dentro.</p>
+            <span class="precio">Desde $40.000</span>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">✨</div>
+            <h4>Encerado y brillo</h4>
+            <p>Protección de pintura con cera de larga duración.</p>
+            <span class="precio">Desde $60.000</span>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🛋️</div>
+            <h4>Limpieza de tapicería</h4>
+            <p>Lavado profundo de sillas, alfombras y techo.</p>
+            <span class="precio">Desde $90.000</span>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">⚙️</div>
+            <h4>Lavado de motor</h4>
+            <p>Desengrase seguro y protección de componentes.</p>
+            <span class="precio">Desde $35.000</span>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🏍️</div>
+            <h4>Lavado de motos</h4>
+            <p>Limpieza completa y lubricación de cadena.</p>
+            <span class="precio">Desde $18.000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="alterna">
+      <div class="contenedor">
+        <h2 class="titulo">Contacto</h2>
+        <p class="subtitulo">Visítanos o agenda tu lavado.</p>
+
+        <div class="contacto">
+          <div class="item">
+            <div class="icono" aria-hidden="true">📍</div>
+            <h4>Dirección</h4>
+            <p>Calle 00 # 00-00<br>Tu ciudad</p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">📞</div>
+            <h4>Teléfono / WhatsApp</h4>
+            <p><a href="tel:+570000000000">+57 000 000 0000</a></p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">✉️</div>
+            <h4>Correo</h4>
+            <p><a href="mailto:contacto@aquasplashclean.com">contacto@aquasplashclean.com</a></p>
+          </div>
+          <div class="item">
+            <div class="icono" aria-hidden="true">🕒</div>
+            <h4>Horario</h4>
+            <p>Lun a Sáb: 7:00 a. m. – 7:00 p. m.<br>Dom y festivos: 8:00 a. m. – 2:00 p. m.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="anio">2026</span> Aqua-Splash-Clean. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
